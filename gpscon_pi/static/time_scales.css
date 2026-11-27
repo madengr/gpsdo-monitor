@@ -1,0 +1,49 @@
+#time-scales-panel {
+  grid-column: 1 / -1;
+}
+
+.time-scales-dates {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+  margin: 14px 0;
+}
+
+.time-scales-dates dd {
+  font-size: clamp(14px, 1.45vw, 22px);
+}
+
+.time-scales-values {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  margin: 0;
+}
+
+.timecode-readout {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.timecode-readout h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.timecode-frame {
+  display: block;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--lime);
+  font: 500 clamp(14px, 1.65vw, 23px)/1.4 var(--mono);
+  margin: 10px 0 12px;
+  overflow-wrap: anywhere;
+  padding: 6px 9px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 450px) {
+  #time-scales-panel .panel-heading {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

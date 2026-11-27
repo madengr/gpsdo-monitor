@@ -1,0 +1,99 @@
+.kiosk-command-log { display: none; }
+
+@media (min-width: 1100px) and (min-height: 850px) {
+  .controls-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  #controls .control-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 14px;
+  }
+
+  #controls .control-panel { padding: clamp(16px, 1.35vw, 25px); }
+  #controls .control-panel form { margin-top: 12px; }
+  #controls #token-field { margin: 12px 0 0; }
+  #controls .control-grid form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 8px 12px;
+  }
+
+  #controls #connection-form { grid-template-columns: minmax(0, 1fr) minmax(88px, 0.31fr); }
+  #controls .control-grid form > :is(.field-help, .check-row, .actions) { grid-column: 1 / -1; }
+  #controls .control-grid form > :is(.field, .actions) { margin: 0; }
+  #controls .control-grid .field-help { overflow-wrap: anywhere; }
+  #controls .control-grid form > .check-row { justify-self: start; }
+  #controls .control-grid .check-row { min-height: 32px; }
+  #controls .input-row input { min-width: 0; }
+  #controls #command-form > .check-row { grid-column: 1; align-self: center; }
+  #controls #command-form > .actions { grid-column: 2; justify-self: end; }
+  #controls :is(.form-message, .instrument-id):empty { display: none; }
+
+  #controls .terminal-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+  }
+
+  #command-log { display: none; }
+  .kiosk-command-log {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .kiosk-log-entries, .kiosk-log-pages {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kiosk-log-entries { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .kiosk-log-entries label { color: var(--muted); font-size: 13px; }
+  .kiosk-log-pages { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .kiosk-log-pages[data-single-page="true"] { visibility: hidden; }
+  .kiosk-log-pages .timestamp { text-align: center; }
+
+  .kiosk-log-sheet {
+    display: flex;
+    flex-direction: column;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    font: 14px/1.45 var(--mono);
+  }
+
+  .kiosk-log-sheet header {
+    display: flex;
+    align-items: baseline;
+    gap: 5px 12px;
+    flex: none;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kiosk-log-sheet time { color: var(--muted); }
+  .kiosk-log-sheet code { min-width: 0; color: var(--lime); font: inherit; overflow-wrap: anywhere; }
+  .kiosk-log-body { flex: 1 1 auto; min-height: 0; margin-top: 8px; }
+  .kiosk-log-body pre { margin: 0; font: inherit; white-space: pre; }
+  .kiosk-log-body .error { color: var(--red); }
+  .kiosk-log-body .warning { color: var(--amber); }
+}

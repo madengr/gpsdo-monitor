@@ -1,0 +1,14 @@
+[Unit]
+Description=HP 58503A GPSDO monitor
+
+[Service]
+Type=simple
+WorkingDirectory=%h/gpscon-pi
+Environment=GPSCON_BIND=127.0.0.1
+EnvironmentFile=%h/.config/gpscon-pi.env
+ExecStart=%h/gpscon-pi/.venv/bin/python -m gpscon_pi --bind ${GPSCON_BIND} --port ${GPSCON_SERIAL_PORT}
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

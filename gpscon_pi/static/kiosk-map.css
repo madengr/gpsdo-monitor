@@ -1,0 +1,71 @@
+#map[data-kiosk-map] .map-workspace {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.26fr) minmax(0, 1fr);
+  grid-template-areas:
+    "world sky heatmap"
+    "passes passes satellites";
+}
+
+#map[data-kiosk-map] .map-grid { display: contents; }
+#map[data-kiosk-map] .world-map-panel { grid-area: world; }
+#map[data-kiosk-map] .sky-map-panel { grid-area: sky; }
+#map[data-kiosk-map] .antenna-panel { grid-area: heatmap; }
+#map[data-kiosk-map] .passes-panel { grid-area: passes; }
+#map[data-kiosk-map] .satellites-table-panel { grid-area: satellites; }
+#map[data-kiosk-map] .map-panel,
+#map[data-kiosk-map] .map-workspace > article {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(12px, 1vw, 20px);
+}
+#map[data-kiosk-map] .map-panel canvas { flex: 1 1 0; min-height: 0; height: 0; margin-block: 8px; }
+#map[data-kiosk-map] .sky-settings .toggle-group button { min-height: 44px; }
+#map[data-kiosk-map] .position-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding-top: 8px;
+}
+#map[data-kiosk-map] #ground-track-note { margin-bottom: 6px; }
+
+#map[data-kiosk-map] .antenna-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#map[data-kiosk-map] #antenna-heatmap { flex: 1 1 0; height: 0; min-height: 0; }
+#map[data-kiosk-map] .antenna-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+#map[data-kiosk-map] .antenna-controls .sky-scale { max-width: none; grid-column: 1 / -1; margin: 0; }
+#map[data-kiosk-map] .antenna-controls .compact-note { margin: 0; grid-column: 1 / -1; }
+#map[data-kiosk-map] .antenna-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-row: 1; gap: 6px; }
+#map[data-kiosk-map] .antenna-selects label { min-width: 0; gap: 3px; }
+#map[data-kiosk-map] .antenna-selects input,
+#map[data-kiosk-map] .antenna-selects select { min-height: 44px; }
+
+@media (max-width: 1320px) {
+  #map[data-kiosk-map] .antenna-controls { gap: 3px 5px; }
+  #map[data-kiosk-map] .antenna-selects { gap: 5px; }
+  #map[data-kiosk-map] .antenna-selects label { font-size: 11px; line-height: 1.2; }
+  #map[data-kiosk-map] .antenna-selects input,
+  #map[data-kiosk-map] .antenna-selects select { padding-inline: 5px; font-size: 12px; }
+  #map[data-kiosk-map] .antenna-controls .compact-note { font-size: 12px; line-height: 1.25; }
+}
+
+#map[data-kiosk-map] .satellites-table-panel .table-wrap { flex: 1; min-height: 0; overflow: visible; margin-top: 4px; }
+#map[data-kiosk-map] .satellites-table-panel table { --kiosk-satellite-row-height: 29px; }
+#map[data-kiosk-map] .satellites-table-panel th,
+#map[data-kiosk-map] .satellites-table-panel td { height: var(--kiosk-satellite-row-height); padding-block: 4px; }
+
+.kiosk-map-pager { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.kiosk-map-pager button { min-height: 44px; }
+.kiosk-map-pager span { min-width: 75px; text-align: center; font: 13px var(--mono); }
